@@ -68,7 +68,7 @@ Grátis, sem anúncios e sem conta. Em português (Brasil) e inglês, com suport
 
 ## Images
 
-In `images/`: `en-US/`, `pt-BR/` and `icon-512.png`. The phone screens come from the signed 2.0.1 release build and the watch screens from the signed 2.0 build, whose screens are the same, on emulators, interface only. One system icon was painted out of the phone status bar. If the interface or the icon changes, take them again.
+In `images/`: `en-US/`, `pt-BR/` and `icon-512.png`. The screens come from the signed 2.0.1 release build, on emulators, interface only. One system icon was painted out of the phone status bar. If the interface or the icon changes, take them again.
 
 - Wear OS: 4 per language, 480x480 px, no frame and no added text.
 - Phone: 5 per language, 1080x1920 px (9:16).
