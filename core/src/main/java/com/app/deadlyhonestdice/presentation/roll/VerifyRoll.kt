@@ -4,7 +4,7 @@ import com.app.deadlyhonestdice.data.Roll
 import com.app.deadlyhonestdice.logic.ProvablyFairRNG
 
 /**
- * The one verify path (D-05) for the live ceremony, the phone/watch history and later
+ * The one verify path for the live ceremony, the phone/watch history and later
  * peer rolls. The overall verdict routes through the single canonical
  * [ProvablyFairRNG.verify] (CORE-04); on failure the two sub-checks are recomputed only
  * so the UI can truthfully show WHICH check failed. The result is never persisted — it

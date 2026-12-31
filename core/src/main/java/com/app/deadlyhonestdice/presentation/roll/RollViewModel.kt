@@ -33,7 +33,7 @@ class RollViewModel(
      * MD-02 race guard: `true` once the user has triggered a roll. Set synchronously
      * as the FIRST statement in [onRoll] (before any suspension), so it takes effect
      * immediately regardless of coroutine scheduling — same shape as the [onRoll]
-     * re-entry guard (M-01 / LW-01) above, a guard flag added without touching the
+     * re-entry guard above, a guard flag added without touching the
      * crypto path. Consulted by [init]'s rehydration `launch` so a stale persisted
      * roll completing its async read AFTER the user already started a fresh roll can
      * never clobber the live `_state` with old data.
@@ -44,7 +44,7 @@ class RollViewModel(
     val state: StateFlow<RollState> = _state.asStateFlow()
 
     init {
-        // Rehydrate to Revealed if a last-roll tuple was persisted (Pattern 5).
+        // Rehydrate to Revealed if a last-roll tuple was persisted.
         // Async — never blocks the constructor; the initial Committed shows first.
         viewModelScope.launch {
             store.lastRoll()?.let { last ->
@@ -70,12 +70,12 @@ class RollViewModel(
     /**
      * The COMMITTED → ROLLING → REVEALED transition, or — when already REVEALED —
      * a non-destructive reset to a fresh COMMITTED (ROLL-02). A
-     * no-op while ROLLING: a re-entry guard blocks a duplicate in-flight roll (M-01 / LW-01).
+     * no-op while ROLLING: a re-entry guard blocks a duplicate in-flight roll.
      *
      * CORE-02 ordering is load-bearing: the clientSeed is snapshot-frozen and the
      * nonce is PERSISTED via [RollStore.nextNonce] BEFORE the roll is computed, so
      * the exact (serverSeed, clientSeed, nonce) bytes hashed are the same bytes
-     * later revealed and persisted (Pattern 3). Never logs the live seeds.
+     * later revealed and persisted. Never logs the live seeds.
      */
     fun onRoll() {
         userInteracted = true // MD-02: synchronous, before any suspension — see field doc
@@ -84,7 +84,7 @@ class RollViewModel(
             _state.value = freshCommitted()
             return
         }
-        // Re-entry guard (M-01 / LW-01): ignore a roll trigger while a roll is already in
+        // Re-entry guard: ignore a roll trigger while a roll is already in
         // flight. A shake or a second tap landing in the ROLLING window — between (2) and
         // the nextNonce() suspend at (3) — would otherwise launch a duplicate coroutine
         // and double-consume the nonce (distinct nonces, both verify, but one is silently

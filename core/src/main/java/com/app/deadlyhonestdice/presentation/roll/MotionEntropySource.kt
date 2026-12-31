@@ -10,7 +10,7 @@ import android.os.Looper
 import java.security.MessageDigest
 
 /**
- * The phase's sole Android-framework holder: owns the
+ * The sole sensor holder: owns the
  * [SensorManager], the long-lived lock-guarded entropy [pool], and the pure
  * [ShakeDetector]. Kept OUT of the ViewModel so the providers stay unit-testable
  * (Anti-pattern: "SensorManager in the ViewModel").
@@ -23,12 +23,12 @@ import java.security.MessageDigest
  * **Concurrency:** the pool digest is a shared, long-lived
  * mutable touched by [onSensorChanged] → [MessageDigest.update] and by the Compose
  * effects → [snapshotPool]/[resetPool] → [MessageDigest.digest]. [register] delivers
- * events on the MAIN thread via a [Handler] (M-01/M-02 fix), so both touches now run on
+ * events on the MAIN thread via a [Handler], so both touches now run on
  * the main thread; the single [synchronized] on [poolLock] is RETAINED as a correctness
  * guard — [MessageDigest] is not thread-safe, and the lock keeps the pool correct even if
  * the delivery thread ever changes. Unlike `HashUtils`'s fresh-per-call fix, the pool
  * cannot be re-created per touch. The final `SHA-256(floor ‖ pool)` mix
- * (`MotionClientSeedProvider`, 03-01) runs on a fresh unshared digest and needs no lock.
+ * (`MotionClientSeedProvider`) runs on a fresh unshared digest and needs no lock.
  *
  * **SENSOR-04 null guard:** on watches where the fused
  * `getDefaultSensor(TYPE_LINEAR_ACCELERATION)` is null, [register] registers NO
@@ -47,7 +47,7 @@ class MotionEntropySource(
 
     private val poolLock = Any()
     // Long-lived, shared across the sensor and main threads — every access is
-    // lock-guarded (Pitfall 1). `var` because resetPool() re-inits it.
+    // lock-guarded. `var` because resetPool() re-inits it.
     private var pool: MessageDigest = MessageDigest.getInstance("SHA-256")
 
     /**
@@ -66,7 +66,7 @@ class MotionEntropySource(
         manager = mgr
         sensor = s
         this.onShake = onShake
-        // Deliver events on the MAIN thread (M-01/M-02 fix): onSensorChanged — and thus
+        // Deliver events on the MAIN thread: onSensorChanged — and thus
         // the onShake → RollViewModel.onRoll() it fires — is a main-thread-only path, so a
         // main Handler removes the sensor-thread check-then-act race and the onShake
         // visibility hazard. The pool fold is trivial (3 digest.update per event) and the
@@ -91,14 +91,14 @@ class MotionEntropySource(
     /**
      * Snapshots the pool: returns exactly 32 bytes and RESETS the pool
      * (`MessageDigest.digest()` re-initializes the instance = fresh-pool-per-cycle,
-     * Pitfall 2). Lock-guarded — this runs on the main thread while the sensor
+     * no leftovers). Lock-guarded — this runs on the main thread while the sensor
      * thread may be folding samples.
      */
     fun snapshotPool(): ByteArray = synchronized(poolLock) { pool.digest() }
 
     /**
      * Re-initializes the pool digest inside the lock — used at the Committed
-     * transition (03-03) so only post-commit motion is ever folded.
+     * transition so only post-commit motion is ever folded.
      */
     fun resetPool() {
         synchronized(poolLock) {

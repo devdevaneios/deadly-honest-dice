@@ -47,7 +47,7 @@ class ThemeContrastTest {
     private fun contrastRatio(hexA: Int, hexB: Int): Double =
         contrastRatio(relativeLuminance(hexA), relativeLuminance(hexB))
 
-    // ---- Hex constants (literal, matching UI-SPEC's Color table) ----
+    // ---- Hex constants (literal) ----
 
     private val highlightAmber = 0xFFD740
     private val background = 0x000000
@@ -76,11 +76,11 @@ class ThemeContrastTest {
         assertNotEquals("HighlightAmber must not equal error red", errorRed, highlightAmber)
     }
 
-    // ---- Phase 7 (D-07): the shared :core Palette backs both themes ----
+    // ---- The shared :core Palette backs both themes ----
 
     private fun rgb(value: Long): Int = (value and 0xFFFFFFL).toInt()
 
-    // Test 4: Palette hex tokens equal the UI-SPEC literals above.
+    // Test 4: Palette hex tokens equal the literals above.
     @Test
     fun palette_matchesUiSpecLiterals() {
         assertEquals(highlightAmber, rgb(Palette.AMBER))
@@ -112,7 +112,7 @@ class ThemeContrastTest {
         }
     }
 
-    // Phase 8: switch track/thumb and origin icon pairs
+    // Switch track/thumb and origin icon pairs
     @Test
     fun syncSwitchAndOriginIcon_pairs_clearNonTextContrast() {
         val pairs = listOf(

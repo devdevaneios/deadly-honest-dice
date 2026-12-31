@@ -59,7 +59,7 @@ class ProvablyFairRNGTest {
 
     @Test
     fun quipIndex_docConsistency_matchesTable() {
-        // Contract-lock for Phase 4: quipIndex uses chars [8,16) of the SAME rollHash.
+        // Contract-lock: quipIndex uses chars [8,16) of the SAME rollHash.
         vectors.forEachIndexed { i, v ->
             assertEquals("vector #${i + 1} quipIdx(8)", v.quipIdx8, NumberUtils.quipIndex(v.rollHash, 8))
         }

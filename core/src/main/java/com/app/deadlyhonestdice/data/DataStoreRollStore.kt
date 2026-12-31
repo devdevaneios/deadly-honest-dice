@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /**
- * Application-scoped DataStore delegate. 02-02's `RollViewModelFactory` obtains
+ * Application-scoped DataStore delegate. `RollViewModelFactory` obtains
  * the store from the application [Context] via `appContext.rollDataStore`.
  */
 val Context.rollDataStore: DataStore<Preferences> by preferencesDataStore(name = "roll_store")
@@ -40,7 +40,7 @@ class DataStoreRollStore(
         val FACE_KEY = intPreferencesKey("last_face")
         val HASH_HEX_KEY = stringPreferencesKey("last_hash_hex")
 
-        /** Capped local history (D-13), newline-separated [RollHistory] lines. */
+        /** Capped local history, newline-separated [RollHistory] lines. */
         val HISTORY_KEY = stringPreferencesKey("history_v1")
     }
 
@@ -48,7 +48,7 @@ class DataStoreRollStore(
      * Increment AND persist the nonce inside a SINGLE atomic `edit { }`, BEFORE
      * the caller computes the roll. This is the entire CORE-02 no-reuse-across-
      * restart guarantee — do NOT increment in memory and persist later, and do
-     * NOT use a non-`edit` read-then-write (Pitfall 1).
+     * NOT use a non-`edit` read-then-write.
      */
     override suspend fun nextNonce(): Int {
         var newValue = 0
@@ -60,7 +60,7 @@ class DataStoreRollStore(
     }
 
     /**
-     * Persist all six tuple fields in ONE `edit { }` transaction (Pitfall 3 —
+     * Persist all six tuple fields in ONE `edit { }` transaction (
      * never field-by-field across multiple edits, which could leave a
      * half-written tuple on a crash).
      */

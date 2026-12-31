@@ -3,7 +3,7 @@ package com.app.deadlyhonestdice.data
 /**
  * Persistence seam for the roll ceremony (CORE-02).
  *
- * Injecting behind this interface lets 02-02's `RollViewModel` unit-tests use an
+ * Injecting behind this interface lets the `RollViewModel` unit-tests use an
  * in-memory fake, while production uses [DataStoreRollStore] over a real
  * DataStore. The two load-bearing contracts:
  *

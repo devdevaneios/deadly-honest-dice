@@ -8,7 +8,7 @@ import com.app.deadlyhonestdice.presentation.roll.verifyRoll
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The single verify path (D-05) used by the ceremony and by history (HIST-02). */
+/** The single verify path used by the ceremony and by history (HIST-02). */
 class VerifyRollTest {
 
     // Golden vectors copied verbatim from RollViewModelTest.

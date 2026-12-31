@@ -4,11 +4,11 @@ package com.app.deadlyhonestdice.data
 data class HistoryEntry(val roll: Roll, val atMillis: Long)
 
 /**
- * Line codec for the capped local roll history (D-13).
+ * Line codec for the capped local roll history.
  *
  * One entry per line, fields joined by single commas in the LOCKED order
  * `serverSeed,serverSeedHash,clientSeed,nonce,face,hashHex,atMillis`. This order is
- * both the on-disk format and the Phase 8 wire format — changing it needs a new key.
+ * both the on-disk format and the sync wire format — changing it needs a new key.
  *
  * Only revealed tuples are ever passed in: the store appends inside `saveLastRoll`,
  * which runs after the roll is computed, so an unrevealed commitment seed is never

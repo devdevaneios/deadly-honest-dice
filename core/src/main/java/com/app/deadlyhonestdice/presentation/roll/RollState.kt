@@ -34,7 +34,7 @@ sealed interface RollState {
     /** Pre-roll: the commitment hash is shown BEFORE the result (ROLL-01). */
     data class Committed(val serverSeedHash: String) : RollState
 
-    /** Transient roll-in-progress state (ROLL-04); a real state so Phase 4 can animate it. */
+    /** Transient roll-in-progress state (ROLL-04); a real state so the UI can animate it. */
     data object Rolling : RollState
 
     /**

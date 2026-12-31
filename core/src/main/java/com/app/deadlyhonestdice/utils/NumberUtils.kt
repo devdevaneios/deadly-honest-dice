@@ -24,9 +24,9 @@ object NumberUtils {
     }
 
     /**
-     * Contract-lock for the Phase 4 humour quip (QUIP-02): reuses chars [8,16)
+     * Contract-lock for the humour quip (QUIP-02): reuses chars [8,16)
      * of the SAME rollHash — no second SHA-256. Documented/locked here; the quip
-     * selection UI/strings are NOT part of Phase 1.
+     * selection lives in Quip.kt.
      */
     fun quipIndex(hashHex: String, total: Int): Int {
         require(total > 0) { "total must be positive" }

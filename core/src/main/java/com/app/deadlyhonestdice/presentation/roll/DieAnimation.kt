@@ -4,7 +4,7 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 // --- Die roll/reveal animation math, pip geometry and palette (UX-02, "Rolling Animation"
-// handoff). Pure Kotlin shared by the Wear and phone ceremonies (D-03, D-05): no Android
+// handoff). Pure Kotlin shared by the Wear and phone ceremonies: no Android
 // or Compose import, so the schedule is JVM-testable and both form factors draw the same
 // frames. Moved byte-for-byte from the Wear CeremonyScreen.
 

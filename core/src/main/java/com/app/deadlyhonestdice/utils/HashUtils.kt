@@ -3,11 +3,11 @@ package com.app.deadlyhonestdice.utils
 import java.security.MessageDigest
 
 /**
- * Stateless SHA-256 hashing — the sole SHA-256 entry point for the app.
+ * Stateless SHA-256 hashing — the entry point for every hash of a roll.
  *
  * A FRESH [MessageDigest] is obtained inside [sha256Hex] on every call. Do NOT
  * hoist it to a cached object/class field: [MessageDigest] is stateful and NOT
- * thread-safe (research Pitfall 1). In Phase 3 a sensor-callback thread and the
+ * thread-safe. A sensor-callback thread and the
  * roll thread may hash concurrently; a shared instance would interleave and
  * produce corrupt, non-reproducible hashes. A fresh instance per call is
  * sub-microsecond and trivially correct.

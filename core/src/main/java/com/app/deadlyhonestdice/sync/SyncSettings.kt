@@ -12,10 +12,10 @@ import kotlinx.coroutines.flow.map
 data class SyncPrefs(val enabled: Boolean, val peerEverSeen: Boolean, val installDismissed: Boolean)
 
 /**
- * Per-device sync settings, never mirrored to the partner (D-07), stored as booleans in
+ * Per-device sync settings, never mirrored to the partner, stored as booleans in
  * the existing roll_store file. Callers pass `context.applicationContext.rollDataStore` —
  * never declare a second DataStore delegate (the store identity test counts exactly one).
- * Nothing is written eagerly; an absent sync_enabled reads as ON (D-06). Roll keys
+ * Nothing is written eagerly; an absent sync_enabled reads as ON. Roll keys
  * (history_v1, last_*, nonce_counter) are never touched here.
  */
 class SyncSettings(private val dataStore: DataStore<Preferences>) {
@@ -34,7 +34,7 @@ class SyncSettings(private val dataStore: DataStore<Preferences>) {
         dataStore.edit {
             it[ENABLED] = enabled
             // OFF is only reachable from a visible header, which AppMissing shows before any capable
-            // partner was seen: without this the header hides and sync can never be turned ON (D-09).
+            // partner was seen: without this the header hides and sync can never be turned ON.
             if (!enabled) it[EVER_SEEN] = true
         }
     }

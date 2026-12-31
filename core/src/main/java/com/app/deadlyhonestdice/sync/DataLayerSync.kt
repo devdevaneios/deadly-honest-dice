@@ -35,7 +35,7 @@ import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * The phase's only Google Play services holder: publishes the own history, reads the
+ * The only Google Play services holder: publishes the own history, reads the
  * partner's, reports the connection status and opens the Play listing on the partner.
  *
  * Lifecycle-scoped: the activity root calls [start] while sync is enabled and visible and
@@ -81,7 +81,7 @@ class DataLayerSync(
 
     /**
      * Decoded, hashHex-checked partner rolls from every peer node. Kept after [stop], so a list
-     * scrolled to a partner row is still there on return; readers drop them while sync is OFF (D-08).
+     * scrolled to a partner row is still there on return; readers drop them while sync is OFF.
      */
     val peerEntries: StateFlow<List<HistoryEntry>> = _peerEntries.asStateFlow()
 
@@ -243,7 +243,7 @@ class DataLayerSync(
      * Idempotent. Removes the three listeners registered by [start] (the only calls made at
      * the OFF transition) and cancels the scope. The peer rows stay in memory: see [peerEntries].
      * The live card stays only when the screen is off; leaving the app clears it.
-     * The published item is left in place: the partner keeps what was already sent (D-17).
+     * The published item is left in place: the partner keeps what was already sent.
      */
     fun stop() {
         dataListener?.let { dataClient?.removeListener(it) }
@@ -265,7 +265,7 @@ class DataLayerSync(
     }
 
     /**
-     * Opens this app's Play listing on [nodeId] (D-11). True if the partner accepted the
+     * Opens this app's Play listing on [nodeId]. True if the partner accepted the
      * request within 5 s; false on any failure or timeout — never throws, never shows a
      * dialog, so a failure simply keeps the banner.
      */
@@ -290,7 +290,7 @@ class DataLayerSync(
 }
 
 /**
- * Every Play services await goes through here (Pitfall 2): any failure (including a
+ * Every Play services await goes through here: any failure (including a
  * cancelled Task) maps to null, but the caller's own cancellation is rethrown so a read finishing after [DataLayerSync.stop] can never
  * change the peer rows.
  */

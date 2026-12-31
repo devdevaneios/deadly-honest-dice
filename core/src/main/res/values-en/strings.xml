@@ -2,8 +2,8 @@
     <string name="app_name">Deadly Honest Dice</string>
     <string name="hello_world">Hello, %1$s!</string>
 
-    <!-- Ceremony copy (EN) — UI-SPEC Copywriting Contract. All ceremony UI strings
-         live here (never hardcoded in Composables) so Phase 4 L10n is not blocked. -->
+    <!-- Ceremony copy (EN) — all ceremony UI strings
+         live here (never hardcoded in Composables) so they can be translated. -->
     <string name="roll_cta">Roll</string>
     <string name="verify_cta">Verify</string>
     <string name="commitment_title">Commitment</string>
@@ -58,7 +58,7 @@
     <string name="label_face">face</string>
     <string name="help_dismiss">Back</string>
 
-    <!-- Phone ceremony + history (Phase 7) -->
+    <!-- Phone ceremony + history -->
     <string name="phone_roll_hint">Tap the die or shake your phone to roll.</string>
     <string name="history_title">History</string>
     <string name="history_detail_title">Roll details</string>
@@ -69,7 +69,7 @@
     <string name="cd_copy">Copy %1$s</string>
     <string name="copied">Copied</string>
 
-    <!-- Sync + honest disclosure (Phase 8) -->
+    <!-- Sync + honest disclosure -->
     <string name="sync_with_watch">Sync with watch</string>
     <string name="sync_with_phone">Sync with phone</string>
     <string name="sync_status_connected">Connected</string>

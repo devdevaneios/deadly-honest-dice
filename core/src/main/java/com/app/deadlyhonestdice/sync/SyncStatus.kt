@@ -47,8 +47,8 @@ data class SyncHeader(val enabled: Boolean, val status: SyncStatus, val showInst
  * querying) renders as Disconnected after a partner was ever seen and as absent otherwise
  * Visible iff (enabled and status is not Hidden) or
  * (disabled and a partner was ever seen) per D-09. The install banner shows only while
- * enabled, the partner lacks the app and the prompt was never dismissed (D-11); a
- * dismissed prompt keeps the AppMissing status text (D-12).
+ * enabled, the partner lacks the app and the prompt was never dismissed; a
+ * dismissed prompt keeps the AppMissing status text.
  */
 fun syncHeader(prefs: SyncPrefs?, resolved: SyncStatus?): SyncHeader? {
     if (prefs == null) return null

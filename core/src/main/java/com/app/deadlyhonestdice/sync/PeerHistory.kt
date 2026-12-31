@@ -25,10 +25,10 @@ fun encodePayload(own: List<HistoryEntry>): ByteArray =
 /**
  * Decodes an untrusted peer payload. Never throws: oversized input is dropped whole,
  * [RollHistory.decode] drops malformed lines, dedupes by hashHex and keeps the last 100,
- * and every line whose hashHex is not the recomputed roll hash is dropped (Pitfall 3).
+ * and every line whose hashHex is not the recomputed roll hash is dropped.
  *
  * The hashHex recompute is a boundary integrity filter, not a verdict: the face and
- * serverSeedHash checks stay in verifyRoll on tap (D-04). Only the 7 codec fields are
+ * serverSeedHash checks stay in verifyRoll on tap. Only the 7 codec fields are
  * parsed, so no remote verdict can enter.
  */
 fun decodePeerPayload(bytes: ByteArray, rng: ProvablyFairRNG = ProvablyFairRNG()): List<HistoryEntry> {
@@ -41,10 +41,10 @@ fun decodePeerPayload(bytes: ByteArray, rng: ProvablyFairRNG = ProvablyFairRNG()
 }
 
 /**
- * Own rows plus peer rows (all nodes in one list), newest first by atMillis (D-02), no
+ * Own rows plus peer rows (all nodes in one list), newest first by atMillis, no
  * truncation (D-03: up to 100 own + 100 per peer). Deduped by hashHex across all sources
  * with own winning, so every row's hashHex is unique as the keyed lists require
- * (Pitfall 4). The stable sort keeps own before peer on equal atMillis.
+ * The stable sort keeps own before peer on equal atMillis.
  */
 fun mergeHistory(own: List<HistoryEntry>, peers: List<HistoryEntry>): List<HistoryRow> {
     val ownHashes = own.mapTo(HashSet()) { it.roll.hashHex }

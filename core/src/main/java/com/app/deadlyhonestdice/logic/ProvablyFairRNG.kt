@@ -28,7 +28,7 @@ class ProvablyFairRNG {
      * clientSeed are each exactly 64 lowercase hex chars and the variable-length
      * nonce (decimal ASCII) comes last: `[0,64)=server, [64,128)=client, [128,)=nonce`.
      * The `require` guards enforce that load-bearing 64-hex invariant (inherited
-     * contract for Phase 3: motion entropy must hash down to 64 hex).
+     * contract: motion entropy must hash down to 64 hex).
      */
     private fun canonicalPreimage(serverSeed: String, clientSeed: String, nonce: Int): String {
         require(HEX64.matches(serverSeed)) { "serverSeed must be 64 lowercase hex chars" }
@@ -44,7 +44,7 @@ class ProvablyFairRNG {
 
     /**
      * Deterministic roll (CORE-01/CORE-05): returns `(face 1..6, rollHashHex)`.
-     * The hashHex is exposed so downstream (Phase 4 quip) reuses it without a
+     * The hashHex is exposed so downstream (the quip) reuses it without a
      * second SHA-256.
      */
     fun rollWithHash(serverSeed: String, clientSeed: String, nonce: Int): Pair<Int, String> {

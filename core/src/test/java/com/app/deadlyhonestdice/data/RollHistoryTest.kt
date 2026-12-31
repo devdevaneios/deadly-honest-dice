@@ -8,7 +8,7 @@ import org.junit.Test
 /** D-13 line codec: locked field order, strict validation, hashHex identity, cap 100 FIFO. */
 class RollHistoryTest {
 
-    // Golden vector #1 (nonce 2, face 1) — vector #4 has nonce 0 and is dropped (Pitfall 2).
+    // Golden vector #1 (nonce 2, face 1) — vector #4 has nonce 0 and is dropped.
     private val g1 = Roll(
         serverSeed = "29860f4118e6c5711e30d801f697349dbf970cd9d68b1b8ca342995586fb0b89",
         serverSeedHash = "4dfe40911c09957257067de7b12913fa8a20265e11959e50a4fe59d2bca08c75",

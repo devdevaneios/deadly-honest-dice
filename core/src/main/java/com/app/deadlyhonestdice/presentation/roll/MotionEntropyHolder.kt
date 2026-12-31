@@ -1,7 +1,7 @@
 package com.app.deadlyhonestdice.presentation.roll
 
 /**
- * Process-scoped home for the single [MotionEntropySource] (H-01 fix, 03-REVIEW.md).
+ * Process-scoped home for the single [MotionEntropySource].
  *
  * The source MUST outlive Activity recreation. The [RollViewModel] — whose injected
  * [MotionClientSeedProvider] reads this source's pool via `poolSnapshot` — survives

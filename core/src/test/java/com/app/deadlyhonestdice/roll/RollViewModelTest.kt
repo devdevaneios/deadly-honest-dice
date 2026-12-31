@@ -20,7 +20,7 @@ import org.junit.Test
 /**
  * Proves the COMMITTED → ROLLING → REVEALED state machine, the CORE-02
  * nonce-persist-before-roll ordering, the VERIFY-01 two-sub-check decomposition,
- * and Pattern 5 rehydration — all off the UI thread against the reused Phase 1
+ * and rehydration — all off the UI thread against the reused
  * golden vectors (deterministic faces/hashes).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -230,7 +230,7 @@ class RollViewModelTest {
         assertTrue(vm.state.value is RollState.Revealed)
     }
 
-    // ---- Pattern 5: a persisted tuple rehydrates directly into Revealed(roll, verify=null) ----
+    // ---- A persisted tuple rehydrates directly into Revealed(roll, verify=null) ----
     @Test
     fun init_withPersistedRoll_rehydratesToRevealed() = runTest(mainDispatcherRule.dispatcher) {
         val persisted = Roll(g1Server, g1ServerHash, g1Client, g1Nonce, g1Face, g1RollHash)

@@ -35,7 +35,7 @@ sealed interface HapticEvent {
  * **Tier 2 (fallback):** when a predefined effect reports NO or UNKNOWN support,
  * dispatch is routed through the caller-supplied Compose [haptics]
  * ([androidx.compose.ui.hapticfeedback.HapticFeedback], sourced from
- * `LocalHapticFeedback.current` at the 04-05 call site) instead of silently
+ * `LocalHapticFeedback.current` at the call site) instead of silently
  * dropping the event. `androidx.compose.ui:ui`'s built-in [HapticFeedbackType] set
  * is effectively limited to the `LongPress`/`TextHandleMove` family,
  * so this tier intentionally does not preserve 4-way distinctness — it only

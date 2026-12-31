@@ -12,7 +12,7 @@ package com.app.deadlyhonestdice.data
  *
  * This is the durable reveal/verify tuple: it round-trips through DataStore so
  * the ceremony screen can redisplay the last roll after an app restart. The
- * 02-02 `RollState.Revealed` imports this exact type.
+ * `RollState.Revealed` imports this exact type.
  */
 data class Roll(
     val serverSeed: String,

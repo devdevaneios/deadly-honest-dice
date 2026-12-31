@@ -14,7 +14,7 @@ import com.app.deadlyhonestdice.logic.ProvablyFairRNG
  * Pass the APPLICATION context (`LocalContext.current.applicationContext`) so the
  * DataStore is process-scoped, never tied to an Activity.
  *
- * The [clientSeedProvider] is injected (03-03) rather than hardcoded, so the caller
+ * The [clientSeedProvider] is injected rather than hardcoded, so the caller
  * chooses the entropy seam: production wires a [MotionClientSeedProvider] backed by the
  * hoisted [MotionEntropySource]; tests can inject a deterministic provider. The
  * [RollViewModel] API is unchanged — only the injected provider differs at construction.
