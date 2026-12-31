@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon-without-background spec (288x288dp, fits inside a 192dp-diameter circle,
+     safe zone r=36 of viewBox 108 centered at 54,54) — windowSplashScreenBackground
+     in styles.xml already paints the solid black backdrop, so no bg here.
+     Static only: androidx.core:core-splashscreen replicates AVD icon animation on
+     API31+ only, not on this app's API30 floor, so an animated variant would be
+     inert on the oldest supported devices. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFD740"
+        android:strokeWidth="3.2"
+        android:pathData="M40,30 H68 A10,10 0 0 1 78,40 V68 A10,10 0 0 1 68,78 H40 A10,10 0 0 1 30,68 V40 A10,10 0 0 1 40,30 Z" />
+    <path
+        android:fillColor="#FFD740"
+        android:pathData="M37,42 A5,5 0 1 1 47,42 A5,5 0 1 1 37,42 Z
+                           M61,42 A5,5 0 1 1 71,42 A5,5 0 1 1 61,42 Z
+                           M37,54 A5,5 0 1 1 47,54 A5,5 0 1 1 37,54 Z
+                           M61,54 A5,5 0 1 1 71,54 A5,5 0 1 1 61,54 Z
+                           M37,66 A5,5 0 1 1 47,66 A5,5 0 1 1 37,66 Z
+                           M61,66 A5,5 0 1 1 71,66 A5,5 0 1 1 61,66 Z" />
+</vector>

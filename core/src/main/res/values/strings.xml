@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Deadly Honest Dice</string>
+    <string name="hello_world">Hello, %1$s!</string>
+
+    <!-- Ceremony copy (PT-BR) — UI-SPEC Copywriting Contract. All ceremony UI strings
+         live here (never hardcoded in Composables) so Phase 4 L10n is not blocked. -->
+    <string name="roll_cta">Rolar</string>
+    <string name="verify_cta">Verificar</string>
+    <string name="commitment_title">Compromisso</string>
+    <string name="commitment_caption">Segredo selado. Oculto até você rolar.</string>
+    <string name="commitment_reveal_hash">Ver hash</string>
+    <string name="commitment_hash_heading">Hash do servidor</string>
+    <string name="commitment_tap_to_close">Toque fora para fechar</string>
+    <string name="reveal_details">Detalhes técnicos</string>
+    <string name="hide_details">Ocultar detalhes</string>
+    <string name="label_server_seed">serverSeed</string>
+    <string name="label_client_seed">clientSeed</string>
+    <string name="label_nonce">nonce</string>
+    <string name="label_result_hash">Hash do resultado</string>
+    <string name="verify_valid">Confere</string>
+    <string name="verify_invalid">Não confere</string>
+    <string name="verify_subcheck_hash">Hash confere com o serverSeed</string>
+    <string name="verify_subcheck_value">Valor confere com o recálculo</string>
+
+    <!-- Accessibility (TalkBack) descriptions — externalized, not hardcoded in Composables. -->
+    <string name="cd_result">Resultado %1$d</string>
+    <string name="cd_verify_prefix">Verificação: %1$s</string>
+
+    <!-- Quip phrases (QUIP-01..03) — 12 per language, index-parity locked with values-en/ -->
+    <string-array name="dice_quips">
+        <item>Não fiz por querer. A prova fez.</item>
+        <item>Prova criptográfica não tem pena.</item>
+        <item>Isso não é sorte. É SHA-256.</item>
+        <item>Selado antes de você rolar.</item>
+        <item>O dado não mente. Só você esperava.</item>
+        <item>Verificável, frio, sem dó.</item>
+        <item>Sem viés. Só decepção.</item>
+        <item>O hash não liga pra seus sentimentos.</item>
+        <item>Justo até doer.</item>
+        <item>Honesto até demais. Aguenta.</item>
+        <item>A sorte é sua. A prova é nossa.</item>
+        <item>Recalcule. Vai dar igual.</item>
+    </string-array>
+
+    <!-- Help screen (UX-06, VERIFY-03) -->
+    <string name="cd_help_entry">Ajuda: como funciona a jogada justa</string>
+    <string name="help_title">Jogada comprovadamente justa</string>
+    <string name="help_analogy_heading">O que é isso?</string>
+    <string name="help_analogy_body">O app cria um número secreto, lacra num envelope e mostra o lacre (o hash) antes de você jogar. A face sai desse segredo somado à sua jogada. Depois, o envelope é aberto, e qualquer um confere que o segredo não mudou.</string>
+    <string name="help_recipe_heading">Verifique você mesmo</string>
+    <string name="help_recipe_intro">Fora do app, com qualquer ferramenta SHA-256:</string>
+    <string name="help_recipe_warning">Use printf, nunca echo puro — uma quebra de linha extra muda o hash.</string>
+    <string name="help_recipe_step1">1) Compromisso (mostrado ANTES de rolar):</string>
+    <string name="help_recipe_step2">2) Hash do resultado (sem separador, nonce em decimal):</string>
+    <string name="help_recipe_step3">3) Face = (8 primeiros chars hex do hash, como inteiro) mod 6, mais 1</string>
+    <string name="help_label_hash_server_seed">sha256(serverSeed)</string>
+    <string name="help_label_hash_result">sha256(serverSeed + clientSeed + nonce)</string>
+    <string name="label_face">face</string>
+    <string name="help_dismiss">Voltar</string>
+
+    <!-- Phone ceremony + history (Phase 7) -->
+    <string name="phone_roll_hint">Toque no dado ou agite o celular para rolar.</string>
+    <string name="history_title">Histórico</string>
+    <string name="history_detail_title">Detalhes da rolagem</string>
+    <string name="history_empty_title">Nenhuma rolagem ainda</string>
+    <string name="history_empty_body">Suas últimas 100 rolagens ficam aqui para verificar de novo. Role o dado para começar.</string>
+    <string name="label_rolled_at">Rolado em %1$s</string>
+    <string name="cd_history_entry">Histórico de rolagens</string>
+    <string name="cd_copy">Copiar %1$s</string>
+    <string name="copied">Copiado</string>
+
+    <!-- Sync + honest disclosure (Phase 8) -->
+    <string name="sync_with_watch">Sincronizar com o relógio</string>
+    <string name="sync_with_phone">Sincronizar com o celular</string>
+    <string name="sync_status_connected">Conectado</string>
+    <string name="sync_status_disconnected">Desconectado</string>
+    <string name="sync_status_off">Sincronização desligada</string>
+    <string name="sync_status_app_missing_watch">App não instalado no relógio</string>
+    <string name="sync_status_app_missing_phone">App não instalado no celular</string>
+    <string name="sync_caption_transport">Via Google Play services, por Bluetooth ou nuvem. O Google pode guardar uma cópia na nuvem.</string>
+    <string name="sync_install_on_watch">Instalar no relógio</string>
+    <string name="sync_install_on_phone">Instalar no celular</string>
+    <string name="sync_install_dismiss">Não mostrar de novo</string>
+    <string name="sync_install_sent">Continue no relógio para instalar.</string>
+    <string name="sync_install_failed">Não deu para abrir a loja no relógio. Confira se ele está conectado e tente de novo.</string>
+    <string name="sync_install_sent_phone">Continue no celular.</string>
+    <string name="sync_install_failed_short">Não deu. Tente de novo.</string>
+    <string name="origin_from_watch">do relógio</string>
+    <string name="origin_from_phone">do celular</string>
+    <string name="rolled_on_watch">Rolado no relógio</string>
+    <string name="rolled_on_phone">Rolado no celular</string>
+    <string name="cd_open_details">ver detalhes</string>
+    <string name="help_sync_heading">Offline e sincronização</string>
+    <string name="help_sync_offline">Cada aparelho funciona 100% offline: rola, revela e verifica sozinho. O app não tem permissão de internet.</string>
+    <string name="help_sync_transport">Com celular e relógio pareados, quem leva o histórico de um para o outro é o Google Play services, não o app: direto por Bluetooth, com a criptografia padrão do Bluetooth, ou, quando o Bluetooth não está disponível, pelos servidores do Google, com criptografia de ponta a ponta. O Google também pode guardar uma cópia na nuvem, mesmo com Bluetooth.</string>
+    <string name="help_sync_trust">O outro aparelho nunca envia um veredito. As rolagens dele são recalculadas aqui, e Verificar refaz a conta neste aparelho.</string>
+    <string name="help_sync_payload">O que o app envia: seeds, hash, nonce, face e horário das últimas 100 rolagens de cada aparelho. Nenhum dado pessoal.</string>
+    <string name="help_sync_off">Depois que o outro aparelho se conecta, você pode desligar a sincronização no topo do Histórico. Desligada, este aparelho não envia rolagens novas nem lê as do outro. Ao ligar de novo, ele envia as últimas 100 rolagens dele, inclusive as feitas com a sincronização desligada.</string>
+    <string name="help_privacy_heading">Política de privacidade</string>
+    <string name="help_privacy_body">O Deadly Honest Dice não coleta dados sobre você: não tem conta, anúncios nem estatísticas, e nada é enviado ao desenvolvedor. Suas jogadas ficam neste aparelho e no backup do Android, se você o usa. Com a sincronização, elas também vão para o aparelho pareado, e o Google pode guardar uma cópia na nuvem. Política completa: página do app no Google Play.</string>
+</resources>

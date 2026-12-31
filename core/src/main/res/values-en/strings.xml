@@ -1,0 +1,101 @@
+<resources>
+    <string name="app_name">Deadly Honest Dice</string>
+    <string name="hello_world">Hello, %1$s!</string>
+
+    <!-- Ceremony copy (EN) — UI-SPEC Copywriting Contract. All ceremony UI strings
+         live here (never hardcoded in Composables) so Phase 4 L10n is not blocked. -->
+    <string name="roll_cta">Roll</string>
+    <string name="verify_cta">Verify</string>
+    <string name="commitment_title">Commitment</string>
+    <string name="commitment_caption">Secret sealed. Hidden until you roll.</string>
+    <string name="commitment_reveal_hash">View hash</string>
+    <string name="commitment_hash_heading">Server hash</string>
+    <string name="commitment_tap_to_close">Tap outside to close</string>
+    <string name="reveal_details">Technical details</string>
+    <string name="hide_details">Hide details</string>
+    <string name="label_server_seed">serverSeed</string>
+    <string name="label_client_seed">clientSeed</string>
+    <string name="label_nonce">nonce</string>
+    <string name="label_result_hash">Result hash</string>
+    <string name="verify_valid">Matches</string>
+    <string name="verify_invalid">Doesn\'t match</string>
+    <string name="verify_subcheck_hash">Hash matches the serverSeed</string>
+    <string name="verify_subcheck_value">Value matches the recomputation</string>
+
+    <!-- Accessibility (TalkBack) descriptions — externalized, not hardcoded in Composables. -->
+    <string name="cd_result">Result %1$d</string>
+    <string name="cd_verify_prefix">Verification: %1$s</string>
+
+    <!-- Quip phrases (QUIP-01..03) — 12 per language, index-parity locked with values/ -->
+    <string-array name="dice_quips">
+        <item>Didn\'t rig it. Didn\'t need to.</item>
+        <item>Math doesn\'t do apologies.</item>
+        <item>That\'s not luck. That\'s SHA-256.</item>
+        <item>Sealed before you even shook.</item>
+        <item>The die isn\'t sorry. It\'s honest.</item>
+        <item>Verifiable, cold, unbothered.</item>
+        <item>Zero bias. Full disappointment.</item>
+        <item>The hash doesn\'t care how you feel.</item>
+        <item>Fair to a fault.</item>
+        <item>Provably honest. Provably yours.</item>
+        <item>Luck\'s on you. Proof\'s on us.</item>
+        <item>Recompute it. Same number.</item>
+    </string-array>
+
+    <!-- Help screen (UX-06, VERIFY-03) -->
+    <string name="cd_help_entry">Help: how the fair roll works</string>
+    <string name="help_title">Provably fair roll</string>
+    <string name="help_analogy_heading">What is this?</string>
+    <string name="help_analogy_body">The app creates a secret number, seals it in an envelope, and shows you the seal — the hash — before you roll. The face comes from that secret combined with your roll. Then the envelope is opened, and anyone can check that the secret never changed.</string>
+    <string name="help_recipe_heading">Verify it yourself</string>
+    <string name="help_recipe_intro">Outside the app, with any SHA-256 tool:</string>
+    <string name="help_recipe_warning">Use printf, never a bare echo — a trailing newline changes the hash.</string>
+    <string name="help_recipe_step1">1) Commitment (shown BEFORE rolling):</string>
+    <string name="help_recipe_step2">2) Result hash (no separator, nonce as decimal):</string>
+    <string name="help_recipe_step3">3) Face = (first 8 hex chars of the hash, as an integer) mod 6, plus 1</string>
+    <string name="help_label_hash_server_seed">sha256(serverSeed)</string>
+    <string name="help_label_hash_result">sha256(serverSeed + clientSeed + nonce)</string>
+    <string name="label_face">face</string>
+    <string name="help_dismiss">Back</string>
+
+    <!-- Phone ceremony + history (Phase 7) -->
+    <string name="phone_roll_hint">Tap the die or shake your phone to roll.</string>
+    <string name="history_title">History</string>
+    <string name="history_detail_title">Roll details</string>
+    <string name="history_empty_title">No rolls yet</string>
+    <string name="history_empty_body">Your last 100 rolls stay here to verify again. Roll the die to get started.</string>
+    <string name="label_rolled_at">Rolled at %1$s</string>
+    <string name="cd_history_entry">Roll history</string>
+    <string name="cd_copy">Copy %1$s</string>
+    <string name="copied">Copied</string>
+
+    <!-- Sync + honest disclosure (Phase 8) -->
+    <string name="sync_with_watch">Sync with watch</string>
+    <string name="sync_with_phone">Sync with phone</string>
+    <string name="sync_status_connected">Connected</string>
+    <string name="sync_status_disconnected">Disconnected</string>
+    <string name="sync_status_off">Sync off</string>
+    <string name="sync_status_app_missing_watch">App not installed on the watch</string>
+    <string name="sync_status_app_missing_phone">App not installed on the phone</string>
+    <string name="sync_caption_transport">Via Google Play services, by Bluetooth or cloud. Google may keep a copy in the cloud.</string>
+    <string name="sync_install_on_watch">Install on watch</string>
+    <string name="sync_install_on_phone">Install on phone</string>
+    <string name="sync_install_dismiss">Don\'t show again</string>
+    <string name="sync_install_sent">Continue on your watch to install.</string>
+    <string name="sync_install_failed">Couldn\'t open the store on the watch. Make sure it\'s connected and try again.</string>
+    <string name="sync_install_sent_phone">Continue on your phone.</string>
+    <string name="sync_install_failed_short">Didn\'t work. Try again.</string>
+    <string name="origin_from_watch">from watch</string>
+    <string name="origin_from_phone">from phone</string>
+    <string name="rolled_on_watch">Rolled on the watch</string>
+    <string name="rolled_on_phone">Rolled on the phone</string>
+    <string name="cd_open_details">view details</string>
+    <string name="help_sync_heading">Offline and sync</string>
+    <string name="help_sync_offline">Each device works 100% offline: it rolls, reveals and verifies on its own. The app has no internet permission.</string>
+    <string name="help_sync_transport">With phone and watch paired, Google Play services — not this app — carries the history between them: directly over Bluetooth, with standard Bluetooth encryption, or, when Bluetooth isn\'t available, through Google\'s servers with end-to-end encryption. Google may also keep a copy in the cloud, even with Bluetooth.</string>
+    <string name="help_sync_trust">The other device never sends a verdict. Its rolls are recomputed here, and Verify redoes the math on this device.</string>
+    <string name="help_sync_payload">What the app sends: seeds, hash, nonce, face and time of each device\'s last 100 rolls. No personal data.</string>
+    <string name="help_sync_off">Once the other device has connected, you can turn sync off at the top of History. While it\'s off, this device stops sending new rolls and doesn\'t read the other device\'s. When you turn it back on, it sends its last 100 rolls, including those made while sync was off.</string>
+    <string name="help_privacy_heading">Privacy policy</string>
+    <string name="help_privacy_body">Deadly Honest Dice collects no data about you: no account, no ads, no analytics, and nothing is sent to the developer. Your rolls stay on this device and in your Android backup, if you use it. With sync, they also go to the paired device, and Google may keep a copy in the cloud. Full policy: the app\'s page on Google Play.</string>
+</resources>

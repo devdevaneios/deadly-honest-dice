@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Roll / Reveal / Valid / Invalid haptics (HapticDispatcher). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- SENSOR-04: phones without a linear-acceleration sensor still install and fall back to SecureRandom-only entropy (no shake). -->
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <!-- PLAT-04: wear-remote-interactions merges wear-sdk; the phone artifact carries no Wear-only tag. -->
+        <uses-library android:name="wear-sdk" tools:node="remove" />
+        <!-- Rotation keeps the activity: recreating it drops the watch rolls and the history position. -->
+        <activity
+            android:name=".PhoneActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

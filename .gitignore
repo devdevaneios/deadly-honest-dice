@@ -1,0 +1,22 @@
+*.iml
+.gradle
+/.idea/
+/.kotlin
+/build
+/captures
+.externalNativeBuild
+.cxx
+.DS_Store
+/local.properties
+
+# signing
+keystore.properties
+*.jks
+*.keystore
+
+# downloaded by hand, see docs/REPRODUCIBLE-BUILD.md
+/tools/*.jar
+
+# local notes and assistants
+/.planning/
+/.claude/
