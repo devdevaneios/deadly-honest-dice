@@ -13,14 +13,14 @@
 #           --mode=universal here: a universal APK merges every ABI/density/language split
 #           into one file, which only yields a conservative upper bound, not the real
 #           per-device split-delivery size this check is meant to certify.
-#   PLAT-02: package is com.app.deadlyhonestdice, and app-release.aab and phone-release.aab
+#   PLAT-02: package is com.app.deadlyloudmouthdice, and app-release.aab and phone-release.aab
 #            carry the same (non-empty) signing-certificate SHA-256.
 #   PLAT-03: versionCode == base + versionN from gradle.properties (2000000 app / 1000000 phone).
 #   PLAT-04: app requires the watch feature, the com.google.android.wearable library and
 #            standalone=true; phone must contain neither the watch feature nor any wearable ref.
 #   REL-03:  zero renamed classes in the module's R8 mapping.txt (unobfuscated build).
-#   REL-07:  array/android_wear_capabilities = ["deadly_honest_dice"] survives R8 resource
-#            shrinking in the bundle (retention lives in core/src/main/res/raw/dhd_keep.xml).
+#   REL-07:  array/android_wear_capabilities = ["deadly_loudmouth_dice"] survives R8 resource
+#            shrinking in the bundle (retention lives in core/src/main/res/raw/dld_keep.xml).
 #
 # Usage: bash scripts/verify-release.sh [app|phone] [manifest.xml]   (default: app, the Wear artifact)
 # With a manifest text file, only the permission set of that file is checked (no build, no SDK).
@@ -39,11 +39,11 @@ MODULE="${1:-app}"
 case "$MODULE" in
   app)
     VC_BASE=2000000
-    ALLOWED="android.permission.VIBRATE com.app.deadlyhonestdice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ALLOWED="android.permission.VIBRATE com.app.deadlyloudmouthdice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
     ;;
   phone)
     VC_BASE=1000000
-    ALLOWED="android.permission.VIBRATE com.app.deadlyhonestdice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ALLOWED="android.permission.VIBRATE com.app.deadlyloudmouthdice.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
     ;;
   *) echo "usage: $0 [app|phone] [manifest.xml]" >&2; exit 2 ;;
 esac
@@ -147,8 +147,8 @@ check_permissions <<<"$MANIFEST"
 
 echo "==> Checking the manifest package..."
 PKG="$(bundletool dump manifest --bundle="$AAB" --xpath /manifest/@package | tr -d '\r')"
-if [ "$PKG" != "com.app.deadlyhonestdice" ]; then
-  echo "FAIL (PLAT-02): package '$PKG' != com.app.deadlyhonestdice" >&2
+if [ "$PKG" != "com.app.deadlyloudmouthdice" ]; then
+  echo "FAIL (PLAT-02): package '$PKG' != com.app.deadlyloudmouthdice" >&2
   exit 1
 fi
 echo "PASS (PLAT-02): package $PKG"
@@ -192,12 +192,12 @@ fi
 
 echo "==> Checking the Wear capability survived resource shrinking (REL-07)..."
 CAP="$(bundletool dump resources --bundle="$AAB" --resource=array/android_wear_capabilities --values 2>&1 || true)"
-if ! echo "$CAP" | grep -q '"deadly_honest_dice"'; then
-  echo "FAIL (REL-07): android_wear_capabilities missing from the release bundle (see core/src/main/res/raw/dhd_keep.xml)" >&2
+if ! echo "$CAP" | grep -q '"deadly_loudmouth_dice"'; then
+  echo "FAIL (REL-07): android_wear_capabilities missing from the release bundle (see core/src/main/res/raw/dld_keep.xml)" >&2
   echo "$CAP" >&2
   exit 1
 fi
-echo "PASS (REL-07): android_wear_capabilities = [deadly_honest_dice] survives R8 resource shrinking"
+echo "PASS (REL-07): android_wear_capabilities = [deadly_loudmouth_dice] survives R8 resource shrinking"
 
 echo "==> Checking android:debuggable=\"true\" is ABSENT on the release build..."
 if echo "$MANIFEST" | grep -qi 'android:debuggable="true"'; then

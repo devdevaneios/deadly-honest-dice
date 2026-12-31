@@ -1,6 +1,6 @@
 # Reproducible Build
 
-How to build a commit and compare its code with a published build. The commit and the dex SHA-256 of each module are in the notes of each [release](https://github.com/devdevaneios/deadly-honest-dice/releases).
+How to build a commit and compare its code with a published build. The commit and the dex SHA-256 of each module are in the notes of each [release](https://github.com/devdevaneios/deadly-loudmouth-dice/releases).
 
 The release build is not obfuscated (`-dontobfuscate`). What can be compared is the dex code inside the bundle of a given commit. The files Google Play delivers are signed and split by Play, so they are not byte-for-byte what is built here.
 
@@ -35,7 +35,7 @@ Their dex is identical to the dex of the signed bundles of the same commit. The 
 unzip -p app/build/intermediates/intermediary_bundle/release/packageReleaseBundle/intermediary-bundle.aab 'base/dex/classes*.dex' | sha256sum
 ```
 
-Compare this hash, not the whole file: some labels written by the build tools differ between folders. The [CI](https://github.com/devdevaneios/deadly-honest-dice/actions/workflows/ci.yml) prints it for every commit, from a GitHub machine; for 2.0 it is equal to the one from the maintainer's computer.
+Compare this hash, not the whole file: some labels written by the build tools differ between folders. The [CI](https://github.com/devdevaneios/deadly-loudmouth-dice/actions/workflows/ci.yml) prints it for every commit, from a GitHub machine; for 2.0 it is equal to the one from the maintainer's computer.
 
 ## Signed recipe (owner only)
 

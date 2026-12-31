@@ -1,8 +1,8 @@
-# Golden Vectors — Deadly Honest Dice (provably-fair d6)
+# Golden Vectors — Deadly Loudmouth Dice (provably-fair d6)
 
 These vectors are the **regression gate** and the **outsider's proof** for the
 canonical SHA-256 dice contract. The values here, the constants in
-`core/src/test/java/com/app/deadlyhonestdice/ProvablyFairRNGTest.kt`, and the
+`core/src/test/java/com/app/deadlyloudmouthdice/ProvablyFairRNGTest.kt`, and the
 output of an independent SHA-256 tool (`sha256sum`) **must all agree byte-for-byte**.
 
 You do not have to trust the app's own check. Recompute any row, or any roll of

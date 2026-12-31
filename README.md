@@ -1,8 +1,8 @@
 **English** · [Português](README.pt-BR.md)
 
-![Deadly Honest Dice](docs/store/images/en-US/feature-graphic.png)
+![Deadly Loudmouth Dice](docs/store/images/en-US/feature-graphic.png)
 
-# Deadly Honest Dice
+# Deadly Loudmouth Dice
 
 A six-sided die for Android phones and Wear OS watches. It seals a secret before you roll and lets you check it afterwards, inside the app or with any SHA-256 tool.
 
@@ -74,6 +74,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). For a vulnerability or a flaw in the pro
 
 Code: [Apache License 2.0](LICENSE). Copyright 2026 Albert E. Souza.
 
-The name "Deadly Honest Dice", the icon and the store images are not covered by that license: all rights reserved. If you publish a modified version, give it another name and icon.
+The name "Deadly Loudmouth Dice", the icon and the store images are not covered by that license: all rights reserved. If you publish a modified version, give it another name and icon.
 
 The app also uses AndroidX, Jetpack Compose and Kotlin libraries (Apache 2.0) and `play-services-wearable`, under Google's own terms.

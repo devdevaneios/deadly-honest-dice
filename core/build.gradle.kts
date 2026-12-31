@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.app.deadlyhonestdice.core"
+    namespace = "com.app.deadlyloudmouthdice.core"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1

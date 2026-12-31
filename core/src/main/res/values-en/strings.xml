@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Deadly Honest Dice</string>
+    <string name="app_name">Deadly Loudmouth Dice</string>
     <string name="hello_world">Hello, %1$s!</string>
 
     <!-- Ceremony copy (EN) — all ceremony UI strings
@@ -97,5 +97,5 @@
     <string name="help_sync_payload">What the app sends: seeds, hash, nonce, face and time of each device\'s last 100 rolls. No personal data.</string>
     <string name="help_sync_off">Once the other device has connected, you can turn sync off at the top of History. While it\'s off, this device stops sending new rolls and doesn\'t read the other device\'s. When you turn it back on, it sends its last 100 rolls, including those made while sync was off.</string>
     <string name="help_privacy_heading">Privacy policy</string>
-    <string name="help_privacy_body">Deadly Honest Dice collects no data about you: no account, no ads, no analytics, and nothing is sent to the developer. Your rolls stay on this device and in your Android backup, if you use it. With sync, they also go to the paired device, and Google may keep a copy in the cloud. Full policy: the app\'s page on Google Play.</string>
+    <string name="help_privacy_body">Deadly Loudmouth Dice collects no data about you: no account, no ads, no analytics, and nothing is sent to the developer. Your rolls stay on this device and in your Android backup, if you use it. With sync, they also go to the paired device, and Google may keep a copy in the cloud. Full policy: the app\'s page on Google Play.</string>
 </resources>

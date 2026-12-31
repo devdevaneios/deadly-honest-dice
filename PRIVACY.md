@@ -1,4 +1,4 @@
-# Privacy Policy — Deadly Honest Dice
+# Privacy Policy — Deadly Loudmouth Dice
 
 **Last updated / Última atualização:** 2026-12-30
 
@@ -6,7 +6,7 @@
 
 ### What the app is
 
-Deadly Honest Dice is a six-sided die for phone and Wear OS. Each device works 100% offline: it rolls, reveals and verifies on its own. The app has no internet permission.
+Deadly Loudmouth Dice is a six-sided die for phone and Wear OS. Each device works 100% offline: it rolls, reveals and verifies on its own. The app has no internet permission.
 
 ### What is stored on the device
 
@@ -51,7 +51,7 @@ If this policy changes, the new version is published at the same address, with a
 
 ### O que é o app
 
-Deadly Honest Dice é um dado de seis faces para celular e Wear OS. Cada aparelho funciona 100% offline: rola, revela e verifica sozinho. O app não tem permissão de internet.
+Deadly Loudmouth Dice é um dado de seis faces para celular e Wear OS. Cada aparelho funciona 100% offline: rola, revela e verifica sozinho. O app não tem permissão de internet.
 
 ### O que fica guardado no aparelho
 

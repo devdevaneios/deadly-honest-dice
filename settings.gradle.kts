@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Deadly Honest Dice"
+rootProject.name = "Deadly Loudmouth Dice"
 include(":app", ":core", ":phone")

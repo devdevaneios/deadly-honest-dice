@@ -1,8 +1,8 @@
 [English](README.md) · **Português**
 
-![Deadly Honest Dice](docs/store/images/pt-BR/feature-graphic.png)
+![Deadly Loudmouth Dice](docs/store/images/pt-BR/feature-graphic.png)
 
-# Deadly Honest Dice
+# Deadly Loudmouth Dice
 
 Um dado de seis faces para celular Android e relógio Wear OS. Ele lacra um segredo antes de você rolar e deixa conferir depois, no próprio app ou com qualquer ferramenta de SHA-256.
 
@@ -74,6 +74,6 @@ Veja [CONTRIBUTING.md](CONTRIBUTING.md). Para uma vulnerabilidade ou uma falha n
 
 Código: [Apache License 2.0](LICENSE). Copyright 2026 Albert E. Souza.
 
-O nome "Deadly Honest Dice", o ícone e as imagens da loja não fazem parte dessa licença: todos os direitos reservados. Se você publicar uma versão modificada, use outro nome e outro ícone.
+O nome "Deadly Loudmouth Dice", o ícone e as imagens da loja não fazem parte dessa licença: todos os direitos reservados. Se você publicar uma versão modificada, use outro nome e outro ícone.
 
 O app também usa bibliotecas AndroidX, Jetpack Compose e Kotlin (Apache 2.0) e a `play-services-wearable`, nos termos do Google.

@@ -1,10 +1,10 @@
-# Play Store Listing — Deadly Honest Dice
+# Play Store Listing — Deadly Loudmouth Dice
 
 > Text and images for Google Play. Under the title and description headings there is only the text to paste.
 
 ## Title
 
-Deadly Honest Dice
+Deadly Loudmouth Dice
 
 ## Short Description (EN)
 
@@ -16,7 +16,7 @@ Um dado para celular e Wear OS: segredo lacrado antes, conferido depois.
 
 ## Long Description (EN)
 
-Deadly Honest Dice is a six-sided die for your phone and your Wear OS watch.
+Deadly Loudmouth Dice is a six-sided die for your phone and your Wear OS watch.
 
 SEALED BEFORE, VERIFIED AFTER
 The app creates a secret number, the serverSeed, and lets you see its seal (the SHA-256 hash) before you roll. Shake the device or tap the die. The face comes from that secret, a clientSeed created when you roll and a roll counter. After the reveal you can see all of them, and Verify redoes the math on your device.
@@ -42,7 +42,7 @@ Free of charge, without ads and without an account. In English and Portuguese (B
 
 ## Long Description (PT-BR)
 
-Deadly Honest Dice é um dado de seis faces para o seu celular e o seu relógio com Wear OS.
+Deadly Loudmouth Dice é um dado de seis faces para o seu celular e o seu relógio com Wear OS.
 
 LACRADO ANTES, CONFERIDO DEPOIS
 O app cria um número secreto, o serverSeed, e deixa você ver o lacre dele (o hash SHA-256) antes de rolar. Agite o aparelho ou toque no dado. A face vem desse segredo, de um clientSeed criado na hora da rolagem e de um contador de rolagens. Depois da revelação você vê todos eles, e Verificar refaz a conta no seu aparelho.

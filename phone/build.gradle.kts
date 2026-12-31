@@ -13,18 +13,18 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.app.deadlyhonestdice.phone"
+    namespace = "com.app.deadlyloudmouthdice.phone"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
         }
     }
     defaultConfig {
-        applicationId = "com.app.deadlyhonestdice"
+        applicationId = "com.app.deadlyloudmouthdice"
         minSdk = 30
         targetSdk = 36
         versionCode = 1_000_000 + providers.gradleProperty("versionN").get().toInt()
-        versionName = "2.0"
+        versionName = "2.0.1"
     }
     signingConfigs {
         create("release") {

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Deadly Honest Dice</string>
+    <string name="app_name">Deadly Loudmouth Dice</string>
     <string name="hello_world">Hello, %1$s!</string>
 
     <!-- Ceremony copy (PT-BR) — all ceremony UI strings
@@ -97,5 +97,5 @@
     <string name="help_sync_payload">O que o app envia: seeds, hash, nonce, face e horário das últimas 100 rolagens de cada aparelho. Nenhum dado pessoal.</string>
     <string name="help_sync_off">Depois que o outro aparelho se conecta, você pode desligar a sincronização no topo do Histórico. Desligada, este aparelho não envia rolagens novas nem lê as do outro. Ao ligar de novo, ele envia as últimas 100 rolagens dele, inclusive as feitas com a sincronização desligada.</string>
     <string name="help_privacy_heading">Política de privacidade</string>
-    <string name="help_privacy_body">O Deadly Honest Dice não coleta dados sobre você: não tem conta, anúncios nem estatísticas, e nada é enviado ao desenvolvedor. Suas jogadas ficam neste aparelho e no backup do Android, se você o usa. Com a sincronização, elas também vão para o aparelho pareado, e o Google pode guardar uma cópia na nuvem. Política completa: página do app no Google Play.</string>
+    <string name="help_privacy_body">O Deadly Loudmouth Dice não coleta dados sobre você: não tem conta, anúncios nem estatísticas, e nada é enviado ao desenvolvedor. Suas jogadas ficam neste aparelho e no backup do Android, se você o usa. Com a sincronização, elas também vão para o aparelho pareado, e o Google pode guardar uma cópia na nuvem. Política completa: página do app no Google Play.</string>
 </resources>
