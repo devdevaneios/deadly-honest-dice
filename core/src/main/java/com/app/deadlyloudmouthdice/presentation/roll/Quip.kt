@@ -12,6 +12,10 @@ import com.app.deadlyloudmouthdice.utils.NumberUtils
  * performs the quip lookup — the caller computes this ONCE and passes the resolved
  * string down to both [QuipBubble] and the merged `contentDescription` (no duplicate
  * lookup).
+ *
+ * [quips] holds the same number of phrases for each face, faces 1 to 6 in order.
  */
-fun selectQuip(hashHex: String, quips: List<String>): String? =
-    runCatching { quips[NumberUtils.quipIndex(hashHex, quips.size)] }.getOrNull()
+fun selectQuip(hashHex: String, face: Int, quips: List<String>): String? = runCatching {
+    val perFace = quips.size / 6
+    quips[(face - 1) * perFace + NumberUtils.quipIndex(hashHex, perFace)]
+}.getOrNull()

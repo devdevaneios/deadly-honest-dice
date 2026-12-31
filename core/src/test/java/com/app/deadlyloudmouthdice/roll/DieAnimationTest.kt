@@ -31,6 +31,7 @@ class DieAnimationTest {
         assertEquals("numeralAlpha", expected.numeralAlpha, actual.numeralAlpha, tol)
         assertEquals("numeralScale", expected.numeralScale, actual.numeralScale, tol)
         assertEquals("quipAlpha", expected.quipAlpha, actual.quipAlpha, tol)
+        assertEquals("quipScale", expected.quipScale, actual.quipScale, tol)
         assertEquals("detailAlpha", expected.detailAlpha, actual.detailAlpha, tol)
     }
 
@@ -41,12 +42,12 @@ class DieAnimationTest {
 
     @Test
     fun revealFinalFrame_showsNumeralQuipAndDetail() {
-        assertReveal(RevealFrame(0f, 1.9f, 1f, 1f, 1f, 1f), revealFrameAt(1f))
+        assertReveal(RevealFrame(0f, 1.9f, 1f, 1f, 1f, 1f, 1f), revealFrameAt(1f))
     }
 
     @Test
     fun revealFirstFrame_showsOnlyTheDie() {
-        assertReveal(RevealFrame(1f, 1f, 0f, 0.6f, 0f, 0f), revealFrameAt(0f))
+        assertReveal(RevealFrame(1f, 1f, 0f, 0.6f, 0f, 0.5f, 0f), revealFrameAt(0f))
     }
 
     @Test
@@ -67,6 +68,11 @@ class DieAnimationTest {
 
     @Test
     fun revealFrame_characterizationSample() {
-        assertReveal(RevealFrame(0f, 1.45f, 1f, 1f, 0.11111f, 0f), revealFrameAt(0.5f))
+        assertReveal(RevealFrame(0f, 1.45f, 1f, 1f, 0.11111f, 0.56078f, 0f), revealFrameAt(0.5f))
+    }
+
+    @Test
+    fun quip_overshootsBeforeItSettles() {
+        assertEquals(1.12f, revealFrameAt(0.684f).quipScale, 1e-3f)
     }
 }

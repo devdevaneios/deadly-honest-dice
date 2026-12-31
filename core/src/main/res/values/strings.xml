@@ -26,25 +26,37 @@
     <string name="cd_result">Resultado %1$d</string>
     <string name="cd_verify_prefix">Verificação: %1$s</string>
 
-    <!-- Quip phrases (QUIP-01..03) — 12 per language, index-parity locked with values-en/ -->
+    <!-- What the number says: 3 phrases per face, faces 1 to 6 in order, same positions as in values-en/. \n is the balloon's line break. -->
     <string-array name="dice_quips">
-        <item>Não fiz por querer. A prova fez.</item>
-        <item>Prova criptográfica não tem pena.</item>
-        <item>Isso não é sorte. É SHA-256.</item>
-        <item>Selado antes de você rolar.</item>
-        <item>O dado não mente. Só você esperava.</item>
-        <item>Verificável, frio, sem dó.</item>
-        <item>Sem viés. Só decepção.</item>
-        <item>O hash não liga pra seus sentimentos.</item>
-        <item>Justo até doer.</item>
-        <item>Honesto até demais. Aguenta.</item>
-        <item>A sorte é sua. A prova é nossa.</item>
-        <item>Recalcule. Vai dar igual.</item>
+        <!-- 1 -->
+        <item>Um. Eu ri\nprimeiro.</item>
+        <item>Menos que isso,\nsó não jogando.</item>
+        <item>Calma.\nPior não fica.</item>
+        <!-- 2 -->
+        <item>Dois. O um\nmandou lembranças.</item>
+        <item>É o dobro de um.\nComemora.</item>
+        <item>Já vi piores.\nSó um, aliás.</item>
+        <!-- 3 -->
+        <item>Nem bom, nem ruim.\nIgual a você hoje.</item>
+        <item>Três. Morno feito\ncafé esquecido.</item>
+        <item>Meio seis.\nMeio sonho.</item>
+        <!-- 4 -->
+        <item>Quatro. Dá pra fingir\nque foi plano.</item>
+        <item>Acima da média.\nEu, não você.</item>
+        <item>Dá pro gasto.\nNão reclama.</item>
+        <!-- 5 -->
+        <item>Cinco. Quase\nimpressionante.</item>
+        <item>Faltou um. A história\nda sua vida.</item>
+        <item>Bonito. Pena que\nexiste o seis.</item>
+        <!-- 6 -->
+        <item>Seis. Não se\nacostuma.</item>
+        <item>Fui eu.\nVocê só olhou.</item>
+        <item>Olha só.\nAté você consegue.</item>
     </string-array>
 
     <!-- Help screen (UX-06, VERIFY-03) -->
-    <string name="cd_help_entry">Ajuda: como funciona a jogada justa</string>
-    <string name="help_title">Jogada comprovadamente justa</string>
+    <string name="cd_help_entry">Ajuda: como conferir a jogada</string>
+    <string name="help_title">Como conferir a jogada</string>
     <string name="help_analogy_heading">O que é isso?</string>
     <string name="help_analogy_body">O app cria um número secreto, lacra num envelope e mostra o lacre (o hash) antes de você jogar. A face sai desse segredo somado à sua jogada. Depois, o envelope é aberto, e qualquer um confere que o segredo não mudou.</string>
     <string name="help_recipe_heading">Verifique você mesmo</string>

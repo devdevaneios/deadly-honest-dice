@@ -8,7 +8,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 /**
  * Resource-parity regression gate for QUIP-03 / UX-05.
  *
- * `NumberUtils.quipIndex()`'s modulus is `dice_quips.size` — if the PT-BR and EN arrays
+ * `selectQuip` splits `dice_quips` in six equal parts, one per face — if the PT-BR and EN arrays
  * ever drift in length, the SAME rollHash maps to a DIFFERENT joke depending on device
  * locale, silently breaking QUIP-02's "same roll -> same verifiable quip" contract. This
  * test parses both `strings.xml` files directly off disk (JDK `DocumentBuilderFactory`,
@@ -47,15 +47,15 @@ class StringsParityTest {
     }
 
     @Test
-    fun ptBrDiceQuips_hasExactlyTwelveItems() {
+    fun ptBrDiceQuips_hasThreeItemsPerFace() {
         val (_, count) = parseStrings(ptBrFile)
-        assertEquals(12, count)
+        assertEquals(18, count)
     }
 
     @Test
-    fun enDiceQuips_hasExactlyTwelveItems() {
+    fun enDiceQuips_hasThreeItemsPerFace() {
         val (_, count) = parseStrings(enFile)
-        assertEquals(12, count)
+        assertEquals(18, count)
     }
 
     @Test

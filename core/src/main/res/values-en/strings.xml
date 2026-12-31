@@ -26,25 +26,37 @@
     <string name="cd_result">Result %1$d</string>
     <string name="cd_verify_prefix">Verification: %1$s</string>
 
-    <!-- Quip phrases (QUIP-01..03) — 12 per language, index-parity locked with values/ -->
+    <!-- What the number says: 3 phrases per face, faces 1 to 6 in order, same positions as in values/. \n is the balloon's line break. -->
     <string-array name="dice_quips">
-        <item>Didn\'t rig it. Didn\'t need to.</item>
-        <item>Math doesn\'t do apologies.</item>
-        <item>That\'s not luck. That\'s SHA-256.</item>
-        <item>Sealed before you even shook.</item>
-        <item>The die isn\'t sorry. It\'s honest.</item>
-        <item>Verifiable, cold, unbothered.</item>
-        <item>Zero bias. Full disappointment.</item>
-        <item>The hash doesn\'t care how you feel.</item>
-        <item>Fair to a fault.</item>
-        <item>Provably honest. Provably yours.</item>
-        <item>Luck\'s on you. Proof\'s on us.</item>
-        <item>Recompute it. Same number.</item>
+        <!-- 1 -->
+        <item>One. I laughed\nfirst.</item>
+        <item>Any lower and\nit\'s not a roll.</item>
+        <item>Relax.\nIt can\'t get worse.</item>
+        <!-- 2 -->
+        <item>Two.\nOne says hi.</item>
+        <item>Twice as good as one.\nCelebrate.</item>
+        <item>I\'ve seen worse.\nJust one, actually.</item>
+        <!-- 3 -->
+        <item>Not good, not bad.\nLike you today.</item>
+        <item>Three. Lukewarm,\nlike old coffee.</item>
+        <item>Half a six.\nHalf a dream.</item>
+        <!-- 4 -->
+        <item>Four. Pretend\nyou planned it.</item>
+        <item>Above average.\nMe, not you.</item>
+        <item>Good enough.\nStop whining.</item>
+        <!-- 5 -->
+        <item>Five. Almost\nimpressive.</item>
+        <item>One short.\nStory of your life.</item>
+        <item>Nice. Too bad\nsix exists.</item>
+        <!-- 6 -->
+        <item>Six. Don\'t get\nused to it.</item>
+        <item>That was me.\nYou just watched.</item>
+        <item>Look at that.\nEven you can do it.</item>
     </string-array>
 
     <!-- Help screen (UX-06, VERIFY-03) -->
-    <string name="cd_help_entry">Help: how the fair roll works</string>
-    <string name="help_title">Provably fair roll</string>
+    <string name="cd_help_entry">Help: how to check a roll</string>
+    <string name="help_title">How to check a roll</string>
     <string name="help_analogy_heading">What is this?</string>
     <string name="help_analogy_body">The app creates a secret number, seals it in an envelope, and shows you the seal — the hash — before you roll. The face comes from that secret combined with your roll. Then the envelope is opened, and anyone can check that the secret never changed.</string>
     <string name="help_recipe_heading">Verify it yourself</string>

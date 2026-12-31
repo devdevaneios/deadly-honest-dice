@@ -70,13 +70,14 @@ data class RevealFrame(
     val numeralAlpha: Float,
     val numeralScale: Float,
     val quipAlpha: Float,
+    val quipScale: Float,
     val detailAlpha: Float,
 )
 
 /**
  * Reveal cross-fade: the settled die grows-while-fading-out (feels like it's
- * "opening") as the numeral grows-in, then the quip and the seed/verify detail block
- * follow in sequence — ~700ms total, driven by one 0->1 progress value.
+ * "opening") as the numeral grows-in, then the quip pops in (a little too big, then its
+ * own size) and the seed/verify detail block follows — ~700ms total, driven by one 0->1 progress value.
  */
 fun revealFrameAt(progress: Float): RevealFrame {
     val dieAlpha = (1f - progress / 0.32f).coerceIn(0f, 1f)
@@ -84,8 +85,10 @@ fun revealFrameAt(progress: Float): RevealFrame {
     val numeralAlpha = ((progress - 0.14f) / 0.28f).coerceIn(0f, 1f)
     val numeralScale = 0.6f + numeralAlpha * 0.4f
     val quipAlpha = ((progress - 0.48f) / 0.18f).coerceIn(0f, 1f)
+    val pop = ((progress - 0.48f) / 0.34f).coerceIn(0f, 1f)
+    val quipScale = if (pop < 0.6f) 0.5f + pop / 0.6f * 0.62f else 1f + (1f - pop) / 0.4f * 0.12f
     val detailAlpha = ((progress - 0.62f) / 0.20f).coerceIn(0f, 1f)
-    return RevealFrame(dieAlpha, dieScale, numeralAlpha, numeralScale, quipAlpha, detailAlpha)
+    return RevealFrame(dieAlpha, dieScale, numeralAlpha, numeralScale, quipAlpha, quipScale, detailAlpha)
 }
 
 /** Hex tokens shared by the Wear and phone themes, opaque ARGB. */
@@ -100,4 +103,6 @@ object Palette {
     const val ON_SURFACE_VARIANT = 0xFFC9C5CA
     const val OUTLINE = 0xFF49474E
     const val OUTLINE_VARIANT = 0xFF333238
+    const val BALLOON = 0xFFFFF6D6
+    const val BALLOON_INK = 0xFF141216
 }

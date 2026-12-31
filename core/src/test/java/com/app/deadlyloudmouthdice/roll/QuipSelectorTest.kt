@@ -19,27 +19,33 @@ class QuipSelectorTest {
         "e5a439fc9e4a3582aa12236f7d43516d2dd4a76ddf67f1f03c02f9990f687fcd"
 
     @Test
-    fun selectQuip_deterministicMatch_reproducesQuipIndex() {
-        val quips = (0 until 12).map { "quip-$it" }
-        val expectedIndex = NumberUtils.quipIndex(goldenRollHash, quips.size)
+    fun selectQuip_picksTheHashPhraseInsideTheFacesOwnGroup() {
+        val quips = (1..6).flatMap { face -> (0 until 3).map { "$face-$it" } }
+        val index = NumberUtils.quipIndex(goldenRollHash, 3)
 
-        val result = selectQuip(goldenRollHash, quips)
+        for (face in 1..6) assertEquals("$face-$index", selectQuip(goldenRollHash, face, quips))
+    }
 
-        assertEquals(quips[expectedIndex], result)
+    @Test
+    fun selectQuip_faceOutOfRange_returnsNullNeverThrows() {
+        val quips = (0 until 18).map { "quip-$it" }
+
+        assertNull(selectQuip(goldenRollHash, 0, quips))
+        assertNull(selectQuip(goldenRollHash, 7, quips))
     }
 
     @Test
     fun selectQuip_shortHashHex_returnsNullNeverThrows() {
-        val quips = listOf("a", "b", "c")
+        val quips = (0 until 18).map { "quip-$it" }
 
-        val result = selectQuip("abc", quips)
+        val result = selectQuip("abc", 1, quips)
 
         assertNull(result)
     }
 
     @Test
     fun selectQuip_emptyQuipsList_returnsNullNeverThrows() {
-        val result = selectQuip(goldenRollHash, emptyList())
+        val result = selectQuip(goldenRollHash, 1, emptyList())
 
         assertNull(result)
     }

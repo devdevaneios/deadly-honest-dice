@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -60,17 +59,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -83,6 +79,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -97,9 +94,14 @@ import com.app.deadlyloudmouthdice.presentation.roll.DIE_FACE_PIPS
 import com.app.deadlyloudmouthdice.presentation.roll.HapticDispatcher
 import com.app.deadlyloudmouthdice.presentation.roll.HapticEvent
 import com.app.deadlyloudmouthdice.presentation.roll.MotionEntropySource
+import com.app.deadlyloudmouthdice.presentation.roll.Palette
+import com.app.deadlyloudmouthdice.presentation.roll.QUIP_TAIL_HEIGHT
+import com.app.deadlyloudmouthdice.presentation.roll.RevealFrame
 import com.app.deadlyloudmouthdice.presentation.roll.RollState
 import com.app.deadlyloudmouthdice.presentation.roll.RollViewModel
 import com.app.deadlyloudmouthdice.presentation.roll.VerifyStatus
+import com.app.deadlyloudmouthdice.presentation.roll.pullUp
+import com.app.deadlyloudmouthdice.presentation.roll.quipBalloon
 import com.app.deadlyloudmouthdice.presentation.roll.revealFrameAt
 import com.app.deadlyloudmouthdice.presentation.roll.rollFrameAt
 import com.app.deadlyloudmouthdice.presentation.roll.selectQuip
@@ -512,7 +514,7 @@ internal fun RevealedBody(
 
     // One quip lookup per roll, reused for the bubble and the merged description.
     val quips = stringArrayResource(R.array.dice_quips).toList()
-    val quipText: String? = remember(roll.hashHex, quips) { selectQuip(roll.hashHex, quips) }
+    val quipText: String? = remember(roll.hashHex, quips) { selectQuip(roll.hashHex, roll.face, quips) }
     val verdictLabel: String? = when (verify) {
         null -> null
         is VerifyStatus.Valid -> stringResource(R.string.verify_valid)
@@ -520,7 +522,7 @@ internal fun RevealedBody(
     }
     val resultDesc = stringResource(R.string.cd_result, roll.face)
     val verdictDesc: String? = if (verdictLabel != null) stringResource(R.string.cd_verify_prefix, verdictLabel) else null
-    val numeralDesc = listOfNotNull(resultDesc, quipText, verdictDesc).joinToString(". ")
+    val numeralDesc = listOfNotNull(resultDesc, quipText?.replace('\n', ' '), verdictDesc).joinToString(". ")
 
     // Timing lives in :core (rollFrameAt/revealFrameAt); outside the animation everything is settled.
     val rollFrame = rollFrameAt(rollProgress, finalFace = roll.face)
@@ -529,7 +531,7 @@ internal fun RevealedBody(
     val dieScale = rollFrame.scale * revealFrame.dieScale
     val numeralAlpha = if (showRollAnimation) revealFrame.numeralAlpha else 1f
     val numeralScale = if (showRollAnimation) revealFrame.numeralScale else 1f
-    val quipAlpha = if (showRollAnimation) revealFrame.quipAlpha else 1f
+    val quipFrame = if (showRollAnimation) revealFrame else revealFrameAt(1f)
     val detailAlpha = if (showRollAnimation) revealFrame.detailAlpha else 1f
 
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -570,9 +572,13 @@ internal fun RevealedBody(
                     },
             )
         }
+        if (quipText != null) {
+            // The number's slot is taller than the number: the balloon moves up until its tail almost touches it.
+            QuipBubble(text = quipText, frame = quipFrame, modifier = Modifier.pullUp(45.dp))
+        }
         if (rolledAtMillis != null) {
             val context = LocalContext.current
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(16.dp))
             Text(
                 text = stringResource(
                     R.string.label_rolled_at,
@@ -598,10 +604,6 @@ internal fun RevealedBody(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-        }
-        if (quipText != null) {
-            Spacer(Modifier.height(16.dp))
-            PhoneQuipBubble(text = quipText, modifier = Modifier.alpha(quipAlpha))
         }
         Spacer(Modifier.height(24.dp))
         Column(Modifier.fillMaxWidth().alpha(detailAlpha), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -692,44 +694,19 @@ internal fun rememberCopyAction(snackbarHostState: SnackbarHostState): (String, 
     }
 }
 
-/** Speech bubble with its tail pointing up at the numeral; silent for TalkBack (folded into the numeral). */
+/** What the number says, in the shared comic balloon; silent for TalkBack (folded into the numeral). */
 @Composable
-private fun PhoneQuipBubble(text: String, modifier: Modifier = Modifier) {
-    val density = LocalDensity.current
-    val shape = remember(density) {
-        GenericShape { size, _ ->
-            val cornerRadius = with(density) { 12.dp.toPx() }
-            val tailWidth = with(density) { 12.dp.toPx() }
-            val tailHeight = with(density) { 8.dp.toPx() }
-            val tailCenterX = size.width / 2f
-            addRoundRect(
-                RoundRect(
-                    left = 0f,
-                    top = tailHeight,
-                    right = size.width,
-                    bottom = size.height,
-                    cornerRadius = CornerRadius(cornerRadius, cornerRadius),
-                ),
-            )
-            moveTo(tailCenterX - tailWidth / 2f, tailHeight)
-            lineTo(tailCenterX, 0f)
-            lineTo(tailCenterX + tailWidth / 2f, tailHeight)
-            close()
-        }
-    }
-    Box(
+private fun QuipBubble(text: String, frame: RevealFrame, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, lineBreak = LineBreak.Heading),
+        color = Color(Palette.BALLOON_INK),
+        textAlign = TextAlign.Center,
         modifier = modifier
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
-    ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.clearAndSetSemantics {},
-        )
-    }
+            .quipBalloon(frame)
+            .padding(start = 20.dp, end = 20.dp, top = QUIP_TAIL_HEIGHT + 12.dp, bottom = 12.dp)
+            .clearAndSetSemantics {},
+    )
 }
 
 /**

@@ -95,4 +95,5 @@ seal you noted **before** rolling, not with the one shown afterwards.
 Characters **[8,16)** of the same `rollHash` are **reserved** for the humour
 quip (`quipIndex(rollHash, total) = int(rollHash[8:16], 16) % total`). They are
 **not** consumed by the die value and require **no second SHA-256** — the quip reuses
-the hash the roll already produced.
+the hash the roll already produced. The app keeps 3 phrases per face: the face
+picks the group and `quipIndex(rollHash, 3)` picks the phrase inside it.

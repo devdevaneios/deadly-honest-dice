@@ -767,7 +767,7 @@ private fun RevealedContent(
     // reused for BOTH the QuipBubble render and the merged contentDescription below,
     // never a second independent lookup (UI-SPEC Anti-Pattern).
     val quips = stringArrayResource(R.array.dice_quips).toList()
-    val quipText: String? = remember(roll.hashHex, quips) { selectQuip(roll.hashHex, quips) }
+    val quipText: String? = remember(roll.hashHex, quips) { selectQuip(roll.hashHex, roll.face, quips) }
 
     // Fixed order result -> quip -> verdict; each segment is simply omitted when absent
     // (UX-04) rather than reading a broken/empty placeholder. stringResource() calls
@@ -778,7 +778,7 @@ private fun RevealedContent(
     } else {
         null
     }
-    val numeralDesc = listOfNotNull(resultDesc, quipText, verdictDesc).joinToString(". ")
+    val numeralDesc = listOfNotNull(resultDesc, quipText?.replace('\n', ' '), verdictDesc).joinToString(". ")
 
     // UX-02 roll/reveal animation: both frames are pure derivations of the two
     // progress floats (see rollFrameAt/revealFrameAt) — no extra state needed. Outside
@@ -790,7 +790,7 @@ private fun RevealedContent(
     val dieScale = rollFrame.scale * revealFrame.dieScale
     val numeralAlpha = if (showRollAnimation) revealFrame.numeralAlpha else 1f
     val numeralScale = if (showRollAnimation) revealFrame.numeralScale else 1f
-    val quipAlpha = if (showRollAnimation) revealFrame.quipAlpha else 1f
+    val quipFrame = if (showRollAnimation) revealFrame else revealFrameAt(1f)
     val detailAlpha = if (showRollAnimation) revealFrame.detailAlpha else 1f
 
     Column(
@@ -839,10 +839,8 @@ private fun RevealedContent(
         // QUIP-01: rendered only in Revealed state, above the seed detail, near the
         // numeral. No semantics of its own — already folded into numeralDesc above.
         if (quipText != null) {
-            QuipBubble(
-                text = quipText,
-                modifier = Modifier.padding(top = 4.dp).alpha(quipAlpha),
-            )
+            // Up over the empty bottom of the numeral's line, so the tail almost touches the number.
+            QuipBubble(text = quipText, frame = quipFrame, modifier = Modifier.pullUp(22.dp))
         }
 
         Column(
