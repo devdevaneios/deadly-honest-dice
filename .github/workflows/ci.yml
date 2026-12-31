@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,3 +22,10 @@ jobs:
           java-version: 21
           cache: gradle
       - run: ./gradlew testDebugUnitTest lintDebug assembleDebug
+      # The hash to compare with a release, see docs/REPRODUCIBLE-BUILD.md
+      - name: Release code hash
+        run: |
+          ./gradlew :app:packageReleaseBundle :phone:packageReleaseBundle
+          for m in app phone; do
+            echo "$m $(unzip -p $m/build/intermediates/intermediary_bundle/release/packageReleaseBundle/intermediary-bundle.aab 'base/dex/classes*.dex' | sha256sum | cut -c1-64)" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
